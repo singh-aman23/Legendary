@@ -1,26 +1,202 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cf-dark-blue: #3B5998;
+  --cf-bg: #EAEAEA;
+  --cf-panel-bg: #FFFFFF;
+  --cf-text: #222222;
+  --cf-border: #B9B9B9;
+  --cf-link: #0000CC;
+  --cf-link-hover: #0000FF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background-color: var(--cf-bg);
+  color: var(--cf-text);
+  line-height: 1.5;
 }
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: var(--cf-dark-blue);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+.panel {
+  background-color: var(--cf-panel-bg);
+  border: 1px solid var(--cf-border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #EEE;
+  padding-bottom: 0.5rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #CCC;
+  border-radius: 3px;
+  font-size: 1rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--cf-dark-blue);
+}
+
+.btn {
+  background-color: #EEEEEE;
+  border: 1px solid #CCCCCC;
+  color: #333;
+  padding: 0.5rem 1rem;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #E0E0E0;
+  border-color: #BBB;
+}
+
+.btn-primary {
+  background-color: var(--cf-dark-blue);
+  color: white;
+  border-color: #2a406e;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #2a406e;
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.problems-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.problems-table th,
+.problems-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #EEE;
+}
+
+.problems-table th {
+  background-color: #F8F8F8;
+  font-weight: bold;
+  color: #555;
+  border-top: 1px solid #EEE;
+}
+
+.problems-table tr:hover {
+  background-color: #F8F8F8;
+}
+
+.problem-link {
+  color: var(--cf-link);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.problem-link:hover {
+  color: var(--cf-link-hover);
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #D00000;
+  background-color: #FFE6E6;
+  padding: 0.75rem;
+  border: 1px solid #FFCCCC;
+  border-radius: 3px;
+  margin-bottom: 1rem;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.spinner {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border-left-color: var(--cf-dark-blue);
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Difficulty Colors */
+.diff-gray { color: #808080; font-weight: bold; }
+.diff-green { color: #008000; font-weight: bold; }
+.diff-cyan { color: #03A89E; font-weight: bold; }
+.diff-blue { color: #0000FF; font-weight: bold; }
+.diff-purple { color: #AA00AA; font-weight: bold; }
+.diff-orange { color: #FF8C00; font-weight: bold; }
+.diff-red { color: #FF0000; font-weight: bold; }
